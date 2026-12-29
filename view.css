@@ -21,3 +21,9 @@ body.living-web nav,body nav{gap:5px}
 body nav #scrub{order:-2;flex:1 0 55%}body nav output{order:-1;font-size:13px}
 body nav select{max-width:38vw}body #play{min-width:60px}
 }
+body.phone-ar #iphone-feed{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+body.phone-ar #views{position:fixed!important;inset:0;z-index:2;pointer-events:none}
+body.phone-ar #views,body.phone-ar .pane,body.phone-ar #stage,body.phone-ar .canvas{background:transparent!important;max-width:none!important;width:100%!important;height:100%!important}
+body.phone-ar header,body.phone-ar footer,body.phone-ar [data-memo-detail]{display:none!important}
+body.phone-ar #phone-controls{z-index:30;bottom:max(7%,env(safe-area-inset-bottom))!important}
+body.phone-ar #phone-controls button{background:#142321e8;padding:11px 16px}

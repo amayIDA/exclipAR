@@ -60,7 +60,7 @@ async function start(){
     reader.postMessage({file});
     scene.loadNativeFrame=studio.frameCache(i=>failed?fallback(i):new Promise(resolve=>{
       pending.set(i,resolve);reader.postMessage({i});
-    }),10);
+    }),window.phoneAR?4:10);
   }
   await loadScript('viewer');
   await loadScript('universal');
@@ -70,12 +70,19 @@ async function start(){
     await new Promise(requestAnimationFrame);
   }
   $('manual').click();
-  if(wantAR){
-    document.body.classList.add('waitAR');
+  if(wantAR||window.phoneAR){
+    if(wantAR)document.body.classList.add('waitAR');
     const enter=$('enterAR');
     enter.textContent='Start AR';
+    if(window.phoneAR&&wantAR){
+      enter.disabled=true;
+      enter.textContent='Preparing AR…';
+      window.phoneAR.prepare().then(()=>{
+        enter.textContent='Start AR';enter.disabled=false;
+      }).catch(()=>{enter.textContent='AR unavailable · Reload';enter.disabled=false;enter.onclick=()=>location.reload()});
+    }
     enter.addEventListener('click',()=>document.body.classList.remove('waitAR'),{once:true});
-    enter.focus();
+    if(wantAR)enter.focus();
   }
   await loadScript('living');
   $('loading').remove();

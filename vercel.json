@@ -1,7 +1,7 @@
 {
   "framework": null,
   "headers":[
-    {"source":"/(.*)","headers":[{"key":"Permissions-Policy","value":"xr-spatial-tracking=(self), camera=(self)"},{"key":"X-Content-Type-Options","value":"nosniff"}]},
+    {"source":"/(.*)","headers":[{"key":"Permissions-Policy","value":"xr-spatial-tracking=(self), camera=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self)"},{"key":"X-Content-Type-Options","value":"nosniff"}]},
     {"source":"/clips/(.*)","headers":[{"key":"Cache-Control","value":"public,max-age=86400,must-revalidate"}]}
   ]
 }
