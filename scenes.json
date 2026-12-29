@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Wildflower Meadow",
+    "files": [
+      "alpine-01.exclip"
+    ],
+    "bytes": 22808046,
+    "sha256": "ae210cc75f1f9a4ebbee05e265a895206bd179aa589baaa9f10c8a52aca30e39"
+  },
+  {
+    "name": "Last Light",
+    "files": [
+      "alpine-02.exclip"
+    ],
+    "bytes": 15110560,
+    "sha256": "9923599559ee22ac1bc733eb6605086e1bf785c29c9d1911a5b0af0689df9e00"
+  },
+  {
+    "name": "Beneath the Falls",
+    "files": [
+      "alpine-03.exclip"
+    ],
+    "bytes": 33957967,
+    "sha256": "fe2bb5e3ff3f6260f2d93a5aab3cd6bc8833d33a603f8ae4cbd7c5233500b66e"
+  },
+  {
+    "name": "A Quiet Seat",
+    "files": [
+      "alpine-04.exclip"
+    ],
+    "bytes": 31535088,
+    "sha256": "0423a551e76140d3e020cf22b50a0e61682f25eded6470ef5776bfb58d9424f1"
+  },
+  {
+    "name": "By the River",
+    "files": [
+      "alpine-05.exclip"
+    ],
+    "bytes": 25087417,
+    "sha256": "e7603dc8122a80ff1084086ef03bff0903e28d2d3af13603a1d27ff47829f261"
+  },
+  {
+    "name": "The High Valley",
+    "files": [
+      "alpine-06.exclip"
+    ],
+    "bytes": 32602130,
+    "sha256": "8e3ad908c08fd008584da9d8060c69bbe907e61f13131df84c8f896ffda9a93f"
+  },
+  {
+    "name": "Homeward",
+    "files": [
+      "alpine-07.exclip"
+    ],
+    "bytes": 20474612,
+    "sha256": "2aa390d7e2904fff03fd56b39a73261f15acb4d6562364bb2dadaca74ad4aaaf"
+  }
+]
