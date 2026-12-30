@@ -5,7 +5,22 @@
       "alpine-01.exclip"
     ],
     "bytes": 22808046,
-    "sha256": "ae210cc75f1f9a4ebbee05e265a895206bd179aa589baaa9f10c8a52aca30e39"
+    "sha256": "ae210cc75f1f9a4ebbee05e265a895206bd179aa589baaa9f10c8a52aca30e39",
+    "mobile": {
+      "files": [
+        "alpine-01-mobile.exclip"
+      ],
+      "bytes": 18056765
+    },
+    "human": {
+      "heightUnits": 0.69371,
+      "center": [
+        -0.11342,
+        -0.43712,
+        -2.48796
+      ],
+      "samples": 32
+    }
   },
   {
     "name": "Last Light",
@@ -13,7 +28,22 @@
       "alpine-02.exclip"
     ],
     "bytes": 15110560,
-    "sha256": "9923599559ee22ac1bc733eb6605086e1bf785c29c9d1911a5b0af0689df9e00"
+    "sha256": "9923599559ee22ac1bc733eb6605086e1bf785c29c9d1911a5b0af0689df9e00",
+    "mobile": {
+      "files": [
+        "alpine-02-mobile.exclip"
+      ],
+      "bytes": 18703371
+    },
+    "human": {
+      "heightUnits": 0.78349,
+      "center": [
+        -0.40855,
+        0.01084,
+        -2.24963
+      ],
+      "samples": 49
+    }
   },
   {
     "name": "Beneath the Falls",
@@ -21,7 +51,22 @@
       "alpine-03.exclip"
     ],
     "bytes": 33957967,
-    "sha256": "fe2bb5e3ff3f6260f2d93a5aab3cd6bc8833d33a603f8ae4cbd7c5233500b66e"
+    "sha256": "fe2bb5e3ff3f6260f2d93a5aab3cd6bc8833d33a603f8ae4cbd7c5233500b66e",
+    "mobile": {
+      "files": [
+        "alpine-03-mobile.exclip"
+      ],
+      "bytes": 26336994
+    },
+    "human": {
+      "heightUnits": 0.48417,
+      "center": [
+        -0.33634,
+        -0.14316,
+        -2.34475
+      ],
+      "samples": 47
+    }
   },
   {
     "name": "A Quiet Seat",
@@ -29,7 +74,22 @@
       "alpine-04.exclip"
     ],
     "bytes": 31535088,
-    "sha256": "0423a551e76140d3e020cf22b50a0e61682f25eded6470ef5776bfb58d9424f1"
+    "sha256": "0423a551e76140d3e020cf22b50a0e61682f25eded6470ef5776bfb58d9424f1",
+    "mobile": {
+      "files": [
+        "alpine-04-mobile.exclip"
+      ],
+      "bytes": 26495090
+    },
+    "human": {
+      "heightUnits": 0.89573,
+      "center": [
+        -0.2712,
+        -0.1662,
+        -1.53436
+      ],
+      "samples": 50
+    }
   },
   {
     "name": "By the River",
@@ -37,7 +97,22 @@
       "alpine-05.exclip"
     ],
     "bytes": 25087417,
-    "sha256": "e7603dc8122a80ff1084086ef03bff0903e28d2d3af13603a1d27ff47829f261"
+    "sha256": "e7603dc8122a80ff1084086ef03bff0903e28d2d3af13603a1d27ff47829f261",
+    "mobile": {
+      "files": [
+        "alpine-05-mobile.exclip"
+      ],
+      "bytes": 24346517
+    },
+    "human": {
+      "heightUnits": 0.56957,
+      "center": [
+        0.23437,
+        -0.13033,
+        -1.67694
+      ],
+      "samples": 45
+    }
   },
   {
     "name": "The High Valley",
@@ -45,7 +120,22 @@
       "alpine-06.exclip"
     ],
     "bytes": 32602130,
-    "sha256": "8e3ad908c08fd008584da9d8060c69bbe907e61f13131df84c8f896ffda9a93f"
+    "sha256": "8e3ad908c08fd008584da9d8060c69bbe907e61f13131df84c8f896ffda9a93f",
+    "mobile": {
+      "files": [
+        "alpine-06-mobile.exclip"
+      ],
+      "bytes": 24385965
+    },
+    "human": {
+      "heightUnits": 0.47052,
+      "center": [
+        -0.10896,
+        -0.3669,
+        -2.81406
+      ],
+      "samples": 51
+    }
   },
   {
     "name": "Homeward",
@@ -53,6 +143,21 @@
       "alpine-07.exclip"
     ],
     "bytes": 20474612,
-    "sha256": "2aa390d7e2904fff03fd56b39a73261f15acb4d6562364bb2dadaca74ad4aaaf"
+    "sha256": "2aa390d7e2904fff03fd56b39a73261f15acb4d6562364bb2dadaca74ad4aaaf",
+    "mobile": {
+      "files": [
+        "alpine-07-mobile.exclip"
+      ],
+      "bytes": 20199381
+    },
+    "human": {
+      "heightUnits": 1.13343,
+      "center": [
+        0.06951,
+        0.03775,
+        -1.91071
+      ],
+      "samples": 40
+    }
   }
 ]

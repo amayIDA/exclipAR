@@ -27,3 +27,12 @@ body.phone-ar #views,body.phone-ar .pane,body.phone-ar #stage,body.phone-ar .can
 body.phone-ar header,body.phone-ar footer,body.phone-ar [data-memo-detail]{display:none!important}
 body.phone-ar #phone-controls{z-index:30;bottom:max(7%,env(safe-area-inset-bottom))!important}
 body.phone-ar #phone-controls button{background:#142321e8;padding:11px 16px}
+#ar-size{position:fixed;z-index:40;bottom:calc(9% + 58px);left:50%;transform:translateX(-50%);width:min(92vw,360px);padding:16px;border-radius:20px;border:1px solid #ffffff40;background:#0f1d1af5;color:white;text-align:center;max-height:65dvh;overflow:auto}
+#ar-size strong{display:block;font:600 15px system-ui;margin-bottom:6px}
+#ar-size label{display:flex;align-items:center;gap:12px;font-size:14px}
+#ar-size input{height:40px;min-width:0;width:100%;touch-action:none}
+#ar-size output{min-width:60px;text-align:right}
+#ar-size button{margin:6px 4px 0}
+#ar-size button:last-child{background:#def0ba;color:#111e14}
+body #phone-controls{align-items:center;flex-wrap:wrap;color:white}
+body #phone-controls>button,body.phone-ar #phone-controls>button{padding:11px 10px;font-size:13px}

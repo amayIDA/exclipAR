@@ -16,7 +16,15 @@ async function loadScript(name){
 }
 async function start(){
   const library=await (await fetch('scenes.json')).json();
-  const item=library[number-1];
+  const entry=library[number-1];
+  window.lightPlayer=!!entry.mobile && (window.phoneAR || /Android|Mobile|Quest|Oculus|Vision Pro|Pico/i.test(navigator.userAgent) ||
+    matchMedia('(pointer:coarse)').matches || wantAR || query.has('mobile')) && !query.has('full');
+  const item=window.lightPlayer?{...entry,...entry.mobile}:entry;
+  window.human=item.human;
+  if(window.lightPlayer){
+    fetch('player/depth.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b))
+      .then(({instance})=>window.depthKernel=instance.exports).catch(()=>{});
+  }
   $('sceneName').textContent=item.name;
   document.title=item.name+' · EXCLIP AR';
   library.forEach((it,i)=>$('parts').add(new Option(it.name,'view.html?s='+(i+1),false,i===number-1)));
@@ -44,7 +52,24 @@ async function start(){
   Object.assign(window,{manualScene:scene,bookmarks:native.capture_poses,audioURL:audio,
     calibration:{width,height,focal:native.capture_intrinsics[0]},livingDefault:true,localExclip:true});
   // Keep compressed-frame expansion off the animation thread.
-  if(window.Worker){
+  if(window.lightPlayer){
+    // One contiguous loop with a constant stride. No frame inflation or padding during playback.
+    const frames=native.frames, capacity=Math.max(...frames.map(f=>f.count));
+    const loop=new Uint32Array(capacity*8*frames.length);
+    const cached=[];
+    for(let i=0;i<frames.length;i++){
+      const data=await scene.loadNativeFrame(i);
+      const slot=loop.subarray(i*capacity*8,(i+1)*capacity*8);
+      slot.set(data.subarray(0,data.length/2));
+      slot.set(data.subarray(data.length/2),capacity*4);
+      cached.push(Promise.resolve(slot));
+      if(i%5===0){
+        message('Preparing motion · '+Math.round(100*(i+1)/frames.length)+'%');
+        await new Promise(requestAnimationFrame);
+      }
+    }
+    scene.loadNativeFrame=i=>cached[i];
+  }else if(window.Worker){
     const fallback=scene.loadNativeFrame;
     const reader=new Worker('player/reader.js');
     const pending=new Map();
