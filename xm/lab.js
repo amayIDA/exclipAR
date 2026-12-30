@@ -27,7 +27,7 @@ async function start(){
   }
   $('sceneName').textContent=item.name;
   document.title=item.name+' · XM4D motion test';
-  library.forEach((it,i)=>$('parts').add(new Option(it.name,'xm/?s='+(i+1)+(wantAR?'&ar=1':''),false,i===number-1)));
+  library.forEach((it,i)=>$('parts').add(new Option(it.name+(it.xm4d?.verified?' · C ready':' · C pending'),'xm/?s='+(i+1)+(wantAR?'&ar=1':''),false,i===number-1)));
   const pieces=[];
   let received=0;
   for(const file of item.files){
@@ -111,13 +111,31 @@ async function start(){
       c.setAttribute('aria-pressed','false');panel.appendChild(c);buttonsCompact();
     }
     const buttons=[...panel.children],baseLoader=scene.loadNativeFrame;
+    if(buttons.length===2){
+      buttons[1].textContent='B · Hybrid';
+      const pending=document.createElement('button');
+      pending.disabled=true;pending.textContent='C · Pending';
+      pending.style.color='#b2bfba';
+      pending.title='XM4D processing pending. Choose a scene marked C ready.';
+      panel.appendChild(pending);
+    }
     const rows=frames.map(f=>({...f})),poses=window.bookmarks;
     let full,mode=1;
     async function fetchC(){
       const res=await fetch('xm/'+manifest.file);
       if(!res.ok)throw Error('C download unavailable');
-      const buf=await res.arrayBuffer();
-      if(buf.byteLength!==manifest.bytes)throw Error('Incomplete C file');
+      const buf=new ArrayBuffer(manifest.bytes),view=new Uint8Array(buf);
+      const reader=res.body.getReader();
+      let received=0;
+      for(;;){
+        const chunk=await reader.read();
+        if(chunk.done)break;
+        view.set(chunk.value,received);received+=chunk.value.length;
+        buttons[2].textContent='C · '+Math.floor(100*received/manifest.bytes)+'%';
+      }
+      if(received!==manifest.bytes)throw Error('Incomplete C file');
+      buttons[2].textContent='C · Opening';
+
       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),b=>b.toString(16).padStart(2,'0')).join('');
       if(hash!==manifest.sha256)throw Error('C checksum mismatch');
       const {scene:c}=await studio.decode(new File([buf],manifest.file));
