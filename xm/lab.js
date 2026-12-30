@@ -1,3 +1,29 @@
+// EXCLIP XM4D transport version 1. Use one resident attribute buffer per scene.
+async function unpackHQ(buf,rows,manifest){
+  const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const raw=await new Response(stream).arrayBuffer();
+  const view=new DataView(raw);
+  if(view.getUint32(0,true)!==0x31514858)throw Error("Invalid XM4D file");
+  const length=view.getUint32(4,true),offset=8+length;
+  const header=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,8,length)));
+  const {frames,world,poses}=header,n=manifest.moving;
+  if(frames.length!==rows.length || poses.length!==rows.length || world!==manifest.world ||
+     frames.some((f,k)=>f.timestamp!==rows[k].timestamp||f.count!==n) ||
+     raw.byteLength!==offset+(world+n)*32+(rows.length-1)*n*12)throw Error('XM4D timeline or size mismatch');
+  const environment=new Uint32Array(raw,offset,world*8);
+  const first=new Uint32Array(raw,offset+world*32,n*8);
+  const track=new Uint32Array(raw,offset+(world+n)*32);
+  const slot=first.slice();
+  function frame(k){
+    if(!k)slot.set(first.subarray(0,n*4));
+    else for(let i=0,p=(k-1)*n*3;i<n*4;i+=4){
+      slot[i]=track[p++];slot[i+1]=track[p++];slot[i+2]=track[p++];
+    }
+    return slot;
+  }
+  return {...header,environment,load:async k=>frame(k)};
+}
+
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const number=Math.max(1,Math.min(7,parseInt(query.get('s'))||1));
@@ -106,8 +132,8 @@ async function start(){
       c.title='30,000 training steps · '+(entry.xm4d.bytes/1e6).toFixed(0)+' MB';
     }
     const manifest=entry.xm4d;
-    if(manifest?.verified===true && manifest.frames===frames.length && manifest.steps===30000){
-      const c=document.createElement('button');c.textContent='C · XM4D';
+    if(manifest?.hq&&manifest.verified===true && manifest.frames===frames.length && manifest.steps===30000){
+      const c=document.createElement('button');c.textContent='C · XM4D HQ';
       c.setAttribute('aria-pressed','false');panel.appendChild(c);buttonsCompact();
     }
     const buttons=[...panel.children],baseLoader=scene.loadNativeFrame;
@@ -132,19 +158,21 @@ async function start(){
         if(chunk.done)break;
         view.set(chunk.value,received);received+=chunk.value.length;
         buttons[2].textContent='C · '+Math.floor(100*received/manifest.bytes)+'%';
+        if($('loading')){meter.value=received/manifest.bytes;message('XM4D HQ · '+Math.floor(100*meter.value)+'%')}
       }
       if(received!==manifest.bytes)throw Error('Incomplete C file');
       buttons[2].textContent='C · Opening';
 
       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),b=>b.toString(16).padStart(2,'0')).join('');
       if(hash!==manifest.sha256)throw Error('C checksum mismatch');
-      const {scene:c}=await studio.decode(new File([buf],manifest.file));
-      const cf=c.native.frames;
-      if(cf.length!==rows.length||cf.some((r,k)=>Math.abs(r.timestamp-rows[k].timestamp)>.001 || r.count>40000 || r.count!==cf[0].count))throw Error('C timeline or capacity mismatch');
-      const loopC=[];
-      for(let k=0;k<cf.length;k++)loopC.push(await c.loadNativeFrame(k));
-      await window.installWorld(await c.loadEnvironment());
-      return {frames:cf,focal:c.native.capture_intrinsics[0],poses:c.native.capture_poses,meta:c.reconstruction,load:async k=>loopC[k]};
+      const pack=await unpackHQ(buf,rows,manifest);
+      const start=performance.now();
+      while(!window.worldReady?.()){
+        if(performance.now()-start>25000)throw Error('Environment still loading. Retry C.');
+        await new Promise(requestAnimationFrame);
+      }
+      await window.installWorld(pack.environment);
+      return pack;
     }
     buttons.forEach((b,i)=>b.onclick=async()=>{
       if(i===mode)return;
@@ -191,6 +219,11 @@ async function start(){
     await new Promise(requestAnimationFrame);
   }
   $('manual').click();
+  const quality=$('labSwitch')?.children[2];
+  if(quality&&!quality.disabled&&entry.xm4d?.hq){
+    message('Opening XM4D HQ…');
+    await quality.onclick();
+  }
   if(wantAR||window.phoneAR){
     if(wantAR)document.body.classList.add('waitAR');
     const enter=$('enterAR');

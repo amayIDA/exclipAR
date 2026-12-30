@@ -22,11 +22,14 @@
       "samples": 32
     },
     "xm4d": {
-      "file": "alpine-01-xm4d.exclip",
+      "hq": true,
+      "moving": 18861,
+      "world": 427087,
+      "file": "alpine-01-xm4d.xhq",
       "steps": 30000,
       "frames": 67,
-      "sha256": "d874abfafd2065cb5ac6d89166e9f0b09f4be49d0720904d2a59967bfb61450d",
-      "bytes": 42863553,
+      "sha256": "113196d554aac3ba61215927a0e19d97e8d15128d4f77f2cee47a6dc4ebf10ee",
+      "bytes": 24635863,
       "verified": true
     }
   },
@@ -53,11 +56,14 @@
       "samples": 49
     },
     "xm4d": {
-      "file": "alpine-02-xm4d.exclip",
+      "hq": true,
+      "moving": 37741,
+      "world": 274255,
+      "file": "alpine-02-xm4d.xhq",
       "steps": 30000,
       "frames": 49,
-      "sha256": "b4d57ef726742ba6c97a1a02fb8f36011a7d55ea2839677ada935817cd52efec",
-      "bytes": 45913704,
+      "sha256": "4142ca1d96321b4059a827f11a81a73806fe94b2b384b540617cce6501c8e718",
+      "bytes": 26805868,
       "verified": true
     }
   },
@@ -84,11 +90,14 @@
       "samples": 47
     },
     "xm4d": {
-      "file": "alpine-03-xm4d.exclip",
+      "hq": true,
+      "moving": 37713,
+      "world": 446069,
+      "file": "alpine-03-xm4d.xhq",
       "steps": 30000,
       "frames": 47,
-      "sha256": "e8265190af5afa73ecfb6fb429f2d9b40625c95b0049e47de6d9d5ee93c4626f",
-      "bytes": 48128557,
+      "sha256": "52de802912a2dfa15bfaea58c6f99dcbe47eb92d8d3c5689bd8a1b06e6932317",
+      "bytes": 30937775,
       "verified": true
     }
   },
@@ -115,11 +124,14 @@
       "samples": 50
     },
     "xm4d": {
-      "file": "alpine-04-xm4d.exclip",
+      "hq": true,
+      "moving": 114331,
+      "world": 328471,
+      "file": "alpine-04-xm4d.xhq",
       "steps": 30000,
       "frames": 50,
-      "sha256": "c80dd10b9ce6c69126c1c1210532acf0dbf539c89d9720153da970f6e5026f54",
-      "bytes": 49145782,
+      "sha256": "ad646cf5d5bbd9c846eee3801c86d775b8b0e1bf732058e15ecbcd42b0cfca59",
+      "bytes": 73502635,
       "verified": true
     }
   },
@@ -146,11 +158,14 @@
       "samples": 45
     },
     "xm4d": {
-      "file": "alpine-05-xm4d.exclip",
+      "hq": true,
+      "moving": 37234,
+      "world": 355607,
+      "file": "alpine-05-xm4d.xhq",
       "steps": 30000,
       "frames": 45,
-      "sha256": "87e5d854439ed775f7e6d8494c04e4144f603da686c7d79832184afcd560b687",
-      "bytes": 45455792,
+      "sha256": "348c3903ff0e493a3c7818ceb23e7d59a55c3ec735c02862d87ae49aeb466d54",
+      "bytes": 27407012,
       "verified": true
     }
   },
