@@ -66,6 +66,14 @@
         -2.34475
       ],
       "samples": 47
+    },
+    "xm4d": {
+      "file": "alpine-03-xm4d.exclip",
+      "steps": 30000,
+      "frames": 47,
+      "sha256": "e8265190af5afa73ecfb6fb429f2d9b40625c95b0049e47de6d9d5ee93c4626f",
+      "bytes": 48128557,
+      "verified": true
     }
   },
   {

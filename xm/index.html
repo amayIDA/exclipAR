@@ -26,6 +26,7 @@ body #labSwitch button{font:600 13px system-ui;padding:9px 15px;border:none;back
 body #labSwitch button[aria-pressed=true]{color:#11291f;background:#c6f4cc}
 #labSwitch.xr{top:max(14px,env(safe-area-inset-top));bottom:auto!important}
 @media(max-height:480px){body:not(.phone-ar) #labSwitch{bottom:24%}}
+@media(max-width:420px){body #labSwitch button{font-size:12px;padding:9px 8px}}
 </style></head><body>
 <header><a id="back" href="./">← Scenes</a><strong>Alpine Light &nbsp; <small>736 × 414 &nbsp; / &nbsp; 30 FPS</small></strong><div id="modes" role="group" aria-label="Camera mode"><button id="manual" aria-pressed="true">Manual</button><button id="original" aria-pressed="false" title="Follow the reconstructed video camera">Original camera</button><button id="compare" aria-pressed="true">Compare source</button></div><span id="status">Loading the scene…</span></header>
 <section id="views" class="single"><div class="pane" id="left"><b>SOURCE VIDEO</b><canvas width="736" height="414" id="photo"></canvas></div><div class="pane"><b>3D RECONSTRUCTION</b><main id="stage"></main></div></section>

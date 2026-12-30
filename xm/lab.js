@@ -99,13 +99,54 @@ async function start(){
     panel.addEventListener('beforexrselect',e=>e.preventDefault());
     panel.addEventListener('pointerdown',e=>e.stopPropagation());
     document.body.append(panel);
-    const buttons=[...panel.children];
-    buttons.forEach((b,i)=>b.onclick=()=>{
-      if(hybrid===!!i)return;
-      hybrid=!!i;
-      buttons.forEach((v,k)=>v.setAttribute('aria-pressed',String(i===k)));
-      window.refreshMotion?.();
+    // The exporter aligns the trained scene to the original AR pivot and units.
+    function buttonsCompact(){
+      const [a,b,c]=panel.children;
+      b.textContent='B · Hybrid';
+      c.title='30,000 training steps · '+(entry.xm4d.bytes/1e6).toFixed(0)+' MB';
+    }
+    const manifest=entry.xm4d;
+    if(manifest?.verified===true && manifest.frames===frames.length && manifest.steps===30000){
+      const c=document.createElement('button');c.textContent='C · XM4D';
+      c.setAttribute('aria-pressed','false');panel.appendChild(c);buttonsCompact();
+    }
+    const buttons=[...panel.children],baseLoader=scene.loadNativeFrame;
+    const rows=frames.map(f=>({...f})),poses=window.bookmarks;
+    let full,mode=1;
+    async function fetchC(){
+      const res=await fetch('xm/'+manifest.file);
+      if(!res.ok)throw Error('C download unavailable');
+      const buf=await res.arrayBuffer();
+      if(buf.byteLength!==manifest.bytes)throw Error('Incomplete C file');
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),b=>b.toString(16).padStart(2,'0')).join('');
+      if(hash!==manifest.sha256)throw Error('C checksum mismatch');
+      const {scene:c}=await studio.decode(new File([buf],manifest.file));
+      const cf=c.native.frames;
+      if(cf.length!==rows.length||cf.some((r,k)=>Math.abs(r.timestamp-rows[k].timestamp)>.001 || r.count>40000 || r.count!==cf[0].count))throw Error('C timeline or capacity mismatch');
+      const loopC=[];
+      for(let k=0;k<cf.length;k++)loopC.push(await c.loadNativeFrame(k));
+      await window.installWorld(await c.loadEnvironment());
+      return {frames:cf,focal:c.native.capture_intrinsics[0],poses:c.native.capture_poses,meta:c.reconstruction,load:async k=>loopC[k]};
+    }
+    buttons.forEach((b,i)=>b.onclick=async()=>{
+      if(i===mode)return;
+      const label=b.textContent;
+      buttons.forEach(v=>v.disabled=true);
+      try{
+        if(i===2&&!full){b.textContent='Loading C…';full=await fetchC()}
+        const c=i===2;
+        window.useWorld(c,c?full.meta:scene.reconstruction,c?full.focal:native.capture_intrinsics[0],c?full.poses:poses);
+        hybrid=i===1;
+        selectedLoader=c?full.load:baseLoader;
+        for(let k=0;k<frames.length;k++)frames[k]={...(c?full.frames:rows)[k]};
+        mode=i;
+        buttons.forEach((v,k)=>v.setAttribute('aria-pressed',String(i===k)));
+        window.refreshMotion();
+      }catch(error){console.error(error);window.alert(error.message)}
+      finally{b.textContent=label;buttons.forEach(v=>v.disabled=false)}
     });
+    let selectedLoader=baseLoader;
+    scene.loadNativeFrame=i=>selectedLoader(i);
   }else if(window.Worker){
     const fallback=scene.loadNativeFrame;
     const reader=new Worker('player/reader.js');
