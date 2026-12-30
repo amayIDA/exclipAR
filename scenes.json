@@ -190,6 +190,17 @@
         -2.81406
       ],
       "samples": 51
+    },
+    "xm4d": {
+      "hq": true,
+      "moving": 31860,
+      "world": 474020,
+      "file": "alpine-06-xm4d.xhq",
+      "steps": 30000,
+      "frames": 51,
+      "sha256": "df612c89a1bb56c12d6f49a67e8c3b3169c56ad91d55081c3ea6346181cd0596",
+      "bytes": 30130366,
+      "verified": true
     }
   },
   {
